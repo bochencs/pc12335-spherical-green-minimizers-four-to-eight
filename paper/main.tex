@@ -1,0 +1,775 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\title{Global Optimality and Uniqueness of the Four- through Eight-Point Spherical Green Minimizers (PC-12335)}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle OpenPhysics Commons problem PC-12335 completely by proving global optimality and uniqueness (up to orthogonal transformations and permutations) of all five candidate spherical Green energy minimizers at exponent $\beta = 2$ for $N = 4, 5, 6, 7, 8$ points on $S^2$, allowing coincident points: the regular tetrahedron ($B_2 = e^4/45$), triangular bipyramid ($B_2 = e^5/120$), regular octahedron ($B_2 = e^6/336$), pentagonal bipyramid ($B_2 = e^7/896$), and square antiprism ($B_2 = e^8 f(t_*)/9$, where $35 t_*^3 - 93 t_*^2 + 121 t_* - 31 = 0$). For $N = 5, 6, 7$ we supply exact integer sum-of-squares and $4 \times 4$ Gram-minor certificates; for $N = 8$ we supply an exact algebraic-number sum-of-squares, Gram-minor, and stationary-ideal certificate in $\mathbb{Q}(t_*)$ verified by exact integer arithmetic, together with an exact integer proof of strict positivity of the transverse Hessian at the square antiprism.
+\end{abstract}
+\section{Main Proof: Global Optimality for $N = 4, 5, 6, 7, 8$}
+\section*{Spherical Green minimizers for four through eight points}
+
+All five candidates in PC-12335 attain the global minimum. The verification allows coincident points. The argument for eight points uses a polynomial identity at stationary configurations. Compactness makes this sufficient for a global bound.
+
+\begin{center}\small\begin{tabular}{|l|l|l|l|}\hline
+\(N\) & Configuration & \(\min K\) & \(\min B_2\) \\ \hline
+4 & Tetrahedron & \(16/45\) & \(e^4/45\) \\ \hline
+5 & Triangular bipyramid & \(4/15\) & \(e^5/120\) \\ \hline
+6 & Octahedron & \(4/21\) & \(e^6/336\) \\ \hline
+7 & Pentagonal bipyramid & \(1/7\) & \(e^7/896\) \\ \hline
+8 & Square antiprism & \(256 f(t_*)/9\) & \(e^8 f(t_*)/9\) \\ \hline
+\end{tabular}\end{center}
+
+JIANG HAN, Physics Commons \#7351 proves the four-point case and reports numerical searches in the other cases. We include an elementary proof for four points for completeness. The contribution here is the exact lower bounds for five through eight points. The seven-point bound also gives a counterexample to the Hessian conjecture in PC-12337.
+
+\subsection*{Reduction and four-point bound}
+
+Put \(g_{ij}=w_i\cdot w_j\), where the \(w_i\) are unit vectors in three dimensions. Write \(M_k\) for the sum of products of \(g_{ij}\) over all \(k\)-edge matchings. Set \(M_0=1\). Then
+\[
+ K=2^N e^{-N}B_2=\int_{S^2}\prod_i(1-x\cdot w_i)\,d\sigma(x)
+   =\sum_{k=0}^{\lfloor N/2\rfloor}\frac{M_k}{(2k+1)!!}.
+\]
+Indeed the distance squared is \(2(1-x\cdot w_i)\), and odd moments vanish. For even moments polarize \(\int(x\cdot v)^{2k}\,d\sigma=|v|^{2k}/(2k+1)\).
+
+Let \(s=\sum_i w_i\), \(H=\sum_i w_iw_i^\top\) and \(a=|s|^2\). Separating disjoint pairs of edges yields
+\[
+ M_1=(a-N)/2,\qquad
+ 2M_2=M_1^2+\tfrac12(\operatorname{tr}H^2-N)-s^\top Hs+2a-N.
+\]
+For the second formula subtract the sum of squared off-diagonal row sums from \(M_1^2\), then restore one copy of each squared edge. Thus for \(N=4\)
+\[
+ 120K=32+2\operatorname{tr}H^2+20a+a^2-4s^\top Hs
+       \ge 32+32/3+4a+a^2 .
+\]
+Here \(H\ge0\) has trace 4. Equality at the minimum requires \(s=0\) and \(H=4I/3\). The Gram matrix is then \(4/3\) times the projection perpendicular to \((1,1,1,1)\). This is precisely a regular tetrahedron.
+
+\subsection*{Exact bounds for five through seven points}
+
+Use \(\mathcal S\) for averaging over all permutations of the labels and \(p_k=\mathcal S(g_{01}g_{23}\cdots g_{2k-2,2k-1})\). There are \(N!/(2^kk!(N-2k)!)\) matchings. We prove the following polynomial inequalities on all unit-vector Gram matrices.
+\[
+\begin{array}{rcl}
+ 15K-4&=&11+50p_1+15p_2\ge0 \quad(N=5),\\
+ 21K-4&=&17+105p_1+63p_2+3p_3\ge0 \quad(N=6),\\
+ 7K-1&=&6+49p_1+49p_2+7p_3\ge0 \quad(N=7).
+\end{array}
+\]
+
+The accompanying data give integer identities of the form (5) of the seven-point proof. Here use the corresponding left side \(F\) above. Use \(N\) labels and replace the maximum Gram degree 6 in that proof by \(d\) in this table. The common positive denominator \(D\) is stored in each file.
+
+\begin{center}\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\(N\) & \(d\) & Positive matrices & Minor terms & Monomial orbits & Data \\ \hline
+5 & 5 & 16 & 6 & 64 & certificate5.json.gz \\ \hline
+6 & 4 & 16 & 2 & 34 & certificate6.json.gz \\ \hline
+7 & 6 & 33 & 49 & 268 & certificate.json.gz \\ \hline
+\end{tabular}\end{center}
+
+A seed consists of \(\lfloor(d-k)/2\rfloor\) scalar Gram codes followed by \(k\) marked labels, \(k=0,1,2\). Code 0 is the unit scalar. The other codes index the pairs of distinct labels in lexicographic order, starting at 1. Every minor term uses \(d-4\) scalar codes and overlap between \(8-N\) and 4. The matrices \(A\) in (3) of the linked proof are Gram matrices averaged over all permutations with a positive scale. The verifier checks a positive definite integer matrix \(Q\) in each block by fraction-free elimination of a certified lower bound. Consequently every contribution \(\operatorname{tr}(UQU^\top A)/s\), \(s>0\), is nonnegative. All four-row minors vanish in dimension three.
+
+verify.py performs the expansion (6), sums over distinct row orbits with exact stabilizer multiplicities, expands the minors, and compares all coefficients as integers. The data and verifier suffice without any numerical solver. Run with Python 3.10 or newer from the repository root.
+
+\begin{verbatim}
+python3 -I -B -W error scripts/verify.py 5
+python3 -I -B -W error scripts/verify.py 6
+python3 -I -B -W error scripts/verify.py 7
+\end{verbatim}
+
+The five- and six-point data have SHA-256 digests in this order.
+
+\begin{verbatim}
+6ce8fa14376c3e257b1991f79e39a97bc25f1297cfea1d89f8cdbd05f109889a
+c933dfa8eae79508826158d1d4c3ad0cfd11759ee4ce2c6f0aa35d164b1d7b2a
+\end{verbatim}
+
+\subsection*{Attainment at five through seven points}
+
+Write \(z=x_3\), \(r^2=1-z^2\). The two poles contribute the factor \(r^2\). For an equatorial regular triangle or pentagon the azimuthal mean of the remaining factors is respectively
+\[
+ 1-\tfrac34r^2,\qquad 1-\tfrac54r^2+\tfrac5{16}r^4.
+\]
+For example, these follow by expanding \(\prod_j(1-r\cos(\theta-2\pi j/m))\) and taking the constant Fourier coefficient. Integrating with \(z\) uniform on \([-1,1]\) gives \(4/15\) and \(1/7\). For an octahedron the integrand is \(\prod_{j=1}^3(1-x_j^2)\), with integral \(3/15-1/105=4/21\). This proves attainment in the three new cases.
+
+\subsection*{Eight points}
+
+\subsubsection*{Value at the proposed antiprism}
+
+Let
+\[
+ p(t)=35t^3-93t^2+121t-31,\qquad
+ f(t)=\frac{(1-t)^4}{128}+\frac{t(1+t)^2}{280}.
+\]
+Then \(1120 f'(t)=p(t)\). The derivative of \(p\) is everywhere positive by its negative discriminant and positive leading coefficient. Since \(p(0)<0<p(1)\), it has one real root \(t_*\), lying in \((0,1)\).
+
+For \(t\in(0,1)\) take a square at height \(\sqrt t\) and a second square at height \(-\sqrt t\), turned by \(\pi/4\) about the common axis. Use the azimuth \(\phi\) of the integration point, measured from the longitude of one upper vertex. Put
+\[
+ v=(1-t)(1-z^2),\quad y_\pm=(1\pm\sqrt t\,z)^2,\qquad
+ L(y)=y^2-vy+v^2/8 .
+\]
+The four upper factors give
+\[
+ (y_--v\cos^2\phi)(y_--v\sin^2\phi)
+      =L(y_-)-(v^2/8)\cos(4\phi).
+\]
+The lower product is \(L(y_+)+(v^2/8)\cos(4\phi)\). Averaging their product over \(\phi\), then integrating each \(z^{2j}\) as \(1/(2j+1)\), gives
+\[
+ K=\tfrac12\int_{-1}^1[L(y_-)L(y_+)-v^4/128]\,dz
+   =\frac{2(1-t)^4}{9}+\frac{32t(1+t)^2}{315}
+   =\frac{256}{9}f(t).
+\]
+
+\subsubsection*{Stationary identities suffice for a global minimum}
+
+The domain \((S^2)^8\) is compact and has no boundary. Fix a global minimizer. The polynomial formula for \(K\) gives an ambient smooth extension. Its gradient in each vector is parallel to that vector at the chosen minimizer. Use the notation \(\mathcal S,p_j\) of the previous sections, now on eight labels. We must prove
+\[
+ F=9K-256 f(t_*)=9-256 f(t_*)+84p_1+126p_2+36p_3+p_4\ge0 .
+\]
+The four coefficients count respectively 28, 210, 420 and 105 matchings with the indicated moment factors and the overall factor 9.
+
+Define the polynomial
+\[
+ T_{ab}=945\,\nabla_{w_0}K\cdot(g_{0b}w_a-g_{0a}w_b).
+\]
+The vector in parentheses is tangent at \(w_0\). Thus \(T_{ab}\) vanishes at the chosen minimizer and every permutation of it. For explicit expansion, take each matching \(E\) of size \(j\ge1\) containing an edge \(0h\). Its contribution is
+\[
+   \frac{945}{(2j+1)!!}(g_{ah}g_{0b}-g_{bh}g_{0a})
+            \prod_{il\in E\setminus\{0h\}}g_{il}.
+\]
+The four possible integer factors are \(315,63,9,1\). This uses the derivative of the product directly and is valid even when some inner products vanish.
+
+\subsubsection*{Exact certificate}
+
+Use the same positive-block definitions (3)--(4) of the seven-point proof, with eight labels and \(d=8\). The identity now reads
+\begin{equation*}
+D F
+   =\sum_{\text{27 blocks}}\frac1s\operatorname{tr}(UQU^\top A)
+       +\sum_{\text{225 minor terms}} c\,\mathcal S(m\det g_{I,J})
+       +\sum_{\text{47 derivative terms}} c\,\mathcal S(m T_{ab}).
+ \tag{8}
+\end{equation*}
+Here \(D\) is the common positive integer denominator. In the minor terms \(m\) has four scalar codes. Each derivative record gives \(a,b\), three scalar codes defining \(m\), and its coefficient \(c\). The data are in certificate8.json.gz.
+
+At a global minimizer the minor and derivative terms vanish. Every remaining term is nonnegative because \(Q\) is positive definite and \(A\) is a positively scaled average of Gram matrices. This proves \(F\ge0\) at the minimum. The antiprism attains equality by the preceding integral. Consequently \(K\ge256 f(t_*)/9\) on the entire domain, regardless of whether an individual test configuration is stationary.
+
+\subsubsection*{Integer verification of the algebraic coefficients}
+
+For this paragraph put \(t=t_*\), \(\alpha=35t\), \(\gamma=(35t-93)t\). Store coefficients of \(U,Q,c\) as triples of integers representing \(a+b\alpha+c'\gamma\). The cubic equation gives
+\[
+ \alpha^2=93\alpha+35\gamma,\qquad
+ \alpha\gamma=1085-121\alpha,\qquad
+ \gamma^2=-2883+31\alpha-121\gamma.
+\]
+In particular the stored ring is closed under multiplication. Direct expansion and reduction give
+\[
+ 35^4(9-256 f(t))=12858825-286192\alpha-94640\gamma .
+\]
+The denominator \(D\) is divisible by \(35^4=1500625\). The eight-point verifier compares all three integer components of (8) after clearing the block scales. It groups each encountered monomial by applying every label permutation to an unseen member. All 501 orbit coefficients agree. The minor and block expansions use the same permutation-average convention as for seven points.
+
+For each positive block of order \(n\), the verifier bisects the root interval to a dyadic interval of width \(2^{-256}\), checking the cubic signs at the endpoints. For an entry \(q=a+b\alpha+c'\gamma\) let \(q_0\) be its evaluation at the lower endpoint. Then
+\[
+ |q-q_0|\le 2^{-256}(|35b-93c'|+70|c'|).
+\]
+The program checks that this bound times \(10^{20}/D\) is at most 1. The symmetric integer matrix of floors of \(10^{20}q_0/D\) therefore differs from \(10^{20}Q/D\) entrywise by less than 2. Its difference has operator norm at most \(2n\). After subtracting \(2nI\) from that integer matrix, all leading principal minors are strictly positive by exact fraction-free elimination. This proves positive definiteness of \(Q\). Across the 27 matrices there are 350 such tests.
+
+Run the following command with Python 3.10 or later from the repository root.
+
+\begin{verbatim}
+python3 -I -B -W error scripts/verify8.py
+\end{verbatim}
+
+The eight-point certificate has SHA-256 digest
+
+\begin{verbatim}
+f58595c24de26ff1f5866924f3ae2d0cbacfeabb8d7ce56b7a772b6527b661c6
+\end{verbatim}
+
+\subsection*{Equality cases and independent checks}
+
+The lower bounds and the displayed attaining configurations answer PC-12335. Further arguments classify the minimizers up to rotations and permutations. See the proofs for four through seven points, the seven-point matrix identities and eight points. The eight-point Hessian computation gives strict positivity transverse to rotations. The independent review for five through seven points uses direct expansion of both signed column sums. The eight-point review independently implements (6) and groups monomials by adjacent transpositions.
+
+
+\section{Supporting Polynomial Sum-of-Squares Framework}
+\section*{Supporting Polynomial Certificate Framework (Equations 1--6, Seven-Point Setup)}
+
+This supporting module records the exact invariant polynomial sum-of-squares framework (equations (1)--(6)) underlying the five-, six-, seven-, and eight-point certificates in \texttt{PROOF.md}, originally developed for the seven-point case (also referenced in accepted Physics Commons \#10011 for PC-12337).
+
+The new step is an exact sum-of-squares certificate for the global minimum. JIANG HAN in Physics Commons \#7354 identified the two null directions conditional on global optimality. Section 3 below gives a direct computation of those directions. Here we work with the exponential Green integral in Problem 6.5.2.
+
+\subsection*{1. A polynomial in the Gram matrix}
+
+Let \(w_0,\ldots,w_6\) be unit vectors in \(\mathbb R^3\), with repetitions allowed. Set \(g_{ij}=w_i\cdot w_j\). For the spherical probability area measure, write
+\[
+ K(W)=\int_{S^2}\prod_{i=0}^6(1-x\cdot w_i)\,d\sigma(x).
+\]
+Since \(|x-w|^2=2(1-x\cdot w)\), the energy in the question is \(B_2=e^7 K/128\).
+
+Let \(M_k\) be the sum of \(\prod_{ij\in D}g_{ij}\) over all matchings \(D\) of \(k\) disjoint edges on the seven labels. Spherical moments give
+\begin{equation*}
+K=1+M_1/3+M_2/15+M_3/105.                                      \tag{1}
+\end{equation*}
+Indeed the odd moments vanish by reflection. The \(2k\)-linear moment is the sum over pairings divided by \((2k+1)!!\). This follows by polarization from \(\int (x\cdot v)^{2k}\,d\sigma=|v|^{2k}/(2k+1)\).
+
+Write \(\mathcal S\) for averaging a polynomial over the \(7!\) permutations of the labels. The numbers of matchings are \(21,105,105\) respectively. Thus the target polynomial is
+\begin{equation*}
+F=7K-1=6+49\mathcal S(g_{01})+49\mathcal S(g_{01}g_{23})
+                  +7\mathcal S(g_{01}g_{23}g_{45}).                 \tag{2}
+\end{equation*}
+
+\subsection*{2. Certificate that \(F\ge0\)}
+
+The finite certificate consists of certificate.json.gz and the integer verifier verify.py. The proof uses no accuracy assumption on an optimization routine. We specify the polynomial identity, the exact checks and their relation to the data.
+
+\subsubsection*{Positive blocks}
+
+A seed \(u\) is a scalar monomial \(m\) in the entries of \(g\) together with \(k\) marked vertices. Its value \(T_u\) is one of
+\[
+ \begin{array}{ll}
+  k=0 &m,\\
+  k=1 &m w_i,\\
+  k=2 &m\sqrt6\,\big[(w_iw_j^\top+w_jw_i^\top)/2-g_{ij}I/3\big].
+ \end{array}
+\]
+Use the ordinary real inner product, including the Frobenius product on matrices. For marks \((i,j),(l,h)\) in the last case, the inner product after removing the two monomials is
+\[
+              3g_{il}g_{jh}+3g_{ih}g_{jl}-2g_{ij}g_{lh}.
+\]
+Consequently all entries below are polynomials in \(g\).
+
+For each block, write the labels \(0,\ldots,6\) into successive rows of the specified lengths. Let \(R,C\) be the permutation subgroups preserving each row, respectively each column, as a set. Let \(O_i\) be the \textbf{distinct} seeds in the \(R\)-orbit of seed \(u_i\). Define
+\begin{equation*}
+Y_i=\sum_{\pi\in C}\operatorname{sgn}(\pi)\sum_{u\in O_i}T_{\pi u},
+ \qquad
+ A_{ij}=\frac{|R|}{|C|}\,\mathcal S\langle Y_i,Y_j\rangle .        \tag{3}
+\end{equation*}
+Thus \(A\) is positive semidefinite at every configuration because each summand in its permutation average is a Gram matrix. The signed sum within \(Y_i\) causes no sign restriction on this fact.
+
+For an integer matrix \(U\) and a positive definite integer matrix \(Q\), each block contributes
+\begin{equation*}
+\frac1s\sum_{i,j}(U Q U^\top)_{ij} A_{ij},       \tag{4}
+\end{equation*}
+where \(s\) is a positive integer. The expression is nonnegative by the trace product of two positive semidefinite matrices.
+
+\subsubsection*{Polynomial identity and data format}
+
+Each entry of the list called blocks supplies, in order, \(k\), row lengths, seeds, \(s\), \(U\), and the upper triangle of \(Q\) in row order. The common integer denominator is \(D>0\). Each seed starts with \(\lfloor (6-k)/2\rfloor\) scalar factor codes. Code zero means one. Codes 1 through 21 index the unordered pairs of distinct vertices in lexicographic order. The remaining \(k\) entries are the marked labels. Products and the two marks are unordered within their respective lists.
+
+Each entry of the list called minors gives an overlap \(a\), two scalar factor codes defining a monomial \(m_a\), and a signed coefficient \(c_a\). The associated row indices are \(I=(0,1,2,3)\), and the columns are \(J_a=(4-a,5-a,6-a,7-a)\). In the following sum each record contributes separately, also when overlaps repeat. The exact identity checked by the verifier is
+\begin{equation*}
+D F
+   = \sum_{\text{33 blocks}}\frac1s\sum_{i,j}(U Q U^\top)_{ij} A_{ij}
+      +\sum_{\text{49 records}}c_a\,\mathcal S\big(m_a\det g_{I,J_a}\big).
+                                                                         \tag{5}
+\end{equation*}
+For unit vectors \(g_{ii}=1\). Every \(4\)-row minor vanishes because \(\operatorname{rank}g\le3\). Equation (5) therefore proves \(K\ge1/7\) globally.
+
+\subsubsection*{Exact verification of (5)}
+
+The verifier uses the following expansion to avoid full pairwise products of orbit sums. With \(L(u,v)=\mathcal S\langle T_u,T_v\rangle\), it computes
+\begin{equation*}
+A_{ij}=|O_i|\sum_{\rho\in R}\sum_{\pi\in C}\operatorname{sgn}(\pi)
+                             \sum_{v\in O_j} L(u_i,\rho\pi v).       \tag{6}
+\end{equation*}
+Indeed \(L(\alpha u,\alpha v)=L(u,v)\). The two signed column sums in (3) reduce to a single signed sum times \(|C|\) by reindexing. The sum over \(O_i\) is \(|O_i|/|R|\) times the sum over \(R\). Moving each row permutation to the right argument and using inversion in \(R\) gives (6). In the code the sum over \(\rho\) counts each member of the row orbit of \(\pi v\) with multiplicity \(|R|/|R(\pi v)|\), where the denominator denotes the orbit size.
+
+In every scalar product replace \(g_{ii}\) by 1 and sort the remaining edge codes. All resulting monomials have degree at most six. There are \(\binom{27}{6}=296010\) such monomials in the 21 formal off-diagonal variables. The verifier lists their permutation orbits by applying every relabeling to the first unseen member. It accumulates coefficients relative to \textbf{averages} of these monomials. A determinant is expanded as a signed sum over 24 bijections. After multiplication by the least common multiple of the \(s\)'s, the two sides of (5) agree in all 268 orbit coefficients by integer comparison.
+
+For a block of size \(n=\dim Q\), the verifier checks positive definiteness of the integer matrix
+\[
+ B=\lfloor 10^{13} Q/D\rfloor_{\rm entrywise}-nI.
+\]
+The successive pivots of fraction-free elimination are its leading principal minors. The verifier checks every division for exactness and every such pivot for strict positivity. Sylvester's criterion gives \(B>0\). The matrix \(10^{13}Q/D-B\) is \(nI\) plus a symmetric matrix with entries in \([0,1)\). This latter matrix has operator norm at most \(n\) by the absolute row sums. Thus \(Q>0\), with no floating-point rounding in the check.
+
+Run the following from the repository root using Python 3.10 or later.
+
+\begin{verbatim}
+python3 -I -B -W error scripts/verify.py 7
+\end{verbatim}
+
+The program checks 33 positive matrices of orders 1 through 58 and reports agreement in all 268 orbit coefficients. The certificate has SHA-256 checksum
+\begin{verbatim}
+166100dfd18e1acb224739643975b0f69f53cfd51f137a3e1f6c192f65bf959e
+\end{verbatim}
+
+
+\section{Uniqueness of Minimizers for $N = 4, 5, 6, 7$}
+\section*{Equality and Hessian kernels at exponent two, four through seven points}
+
+Under the exact certificate identities for five, six and seven points, all global minimizers at these sizes are the stated bipyramids up to relabeling and rotation. They are balanced. The Hessian kernel dimensions at sizes four through seven are respectively 3, 3, 3 and 5. Thus in the last case there are precisely two additional independent directions modulo rotations. These results apply to PC-12335 (and the seven-point case in PC-12337) at the stated sizes and exponent only.
+
+The four-point equality case already appears in the records of PC-12335 issue 7351. PC-12337 issue 7354 records the extra two seven-point directions conditional on global minimality. We give the arguments needed here.
+
+\subsection*{Common notation}
+
+Write \(K=2^N e^{-N} B_2\), \(S=\sum_iw_i\), \(M=\sum_iw_iw_i^\top\), \(g_{ij}=w_i^\top w_j\), \(s_i=w_i^\top M w_i\). Let \(m_r\) denote the matching polynomial of size \(r\), with each unordered matching counted once. For \(N\le7\) spherical moments give
+\[
+                    K=1+m_1/3+m_2/15+m_3/105.
+\]
+If \(t=\|S\|^2\), then
+\begin{equation*}
+m_1=(t-N)/2,\qquad
+ 2m_2=m_1^2+(\operatorname{tr}M^2-N)/2
+                    -N+2t-S^\top M S.                                  \tag{1}
+\end{equation*}
+Indeed \(2m_2=m_1^2+\sum_{i<j}g_{ij}^2-\sum_i(\sum_{j\ne i}g_{ij})^2\). The last sum is the sum of squares of \(w_i^\top S-1\). The same identity applies to any remaining set of points after deleting labels.
+
+The direct certificate check gives \(15K\ge4\) at five, \(21K\ge4\) at six and \(7K\ge1\) at seven points. At five, the triangular bipyramid has \(S=0\), \(\operatorname{spec}M=(2,3/2,3/2)\). Substitution in (1) gives equality. The other two equality examples follow below and in EQUALITY.md.
+
+We use only the one-row blocks. Denote the traceless part of a matrix by \(A^\circ=A-\operatorname{tr}(A)I/3\). Each column of \(U\) gives a linear combination of orbit sums that vanishes at equality by positive definiteness. This holds also to first order along any Hessian null vector. Indeed the excess over the minimum is a sum of positive quadratic forms in the tensor coordinates with fixed positive weights. The minor terms vanish identically on the domain. Differentiating twice at equality gives a sum of positive quadratic forms on the first derivatives, each multiplied by two. All first derivatives must therefore vanish on a null vector. In particular, linear combinations or smooth multiples of these equations may be differentiated there. Columns below use zero-based indices. The exact matrix products are checked by equality.py.
+
+\subsection*{Four points}
+
+By (1),
+\[
+ 30(K-16/45)=5t+t^2/4+\tfrac12\|M-4I/3\|_F^2-S^\top M S.
+\]
+As \(M\le4I\), equality requires \(S=0\) and \(M=4I/3\). Writing \(W\) for the matrix with columns \(w_i\), we get \(W^\top W=(4/3)(I-\mathbf1\mathbf1^\top/4)\). This is the regular tetrahedron and gives equality. The Hessian lower bound forces \(\dot S=0\) and \(\dot M=0\) on the kernel. Since \(\ker W=\langle\mathbf1\rangle\), we can write \(\dot W=AW\). Now \(0=\dot M=(4/3)(A+A^\top)\), so only simultaneous rotations occur.
+
+\subsection*{Five points}
+
+At tensor order one, columns 9 and 6 give the sums for seeds \((0,0,0)\) and \((1,1,0)\). These are \(S\) and \(\sum_i(s_i-1)w_i\). At tensor order two, column 0 minus column 3 has coefficients \((-1,-1,2,2)\) on
+\[
+                (0,0,0),\ (0,0,1),\ (1,0,0),\ (1,0,1)
+\]
+and zero elsewhere. Before taking traceless parts and the common factor \(\sqrt6\), their respective sums are
+\[
+ M,\qquad (SS^\top-M)/2,\qquad
+ \sum_i(w_i^\top S-1)w_iw_i^\top,\qquad(M^2-M)/2 .
+\]
+The resulting equations are
+\begin{equation*}
+S=0,\qquad \sum_i s_iw_i=0,\qquad (M^2-7M/2)^\circ=0.       \tag{2}
+\end{equation*}
+In particular the first equation justifies dropping terms containing \(S\) in the other two.
+
+The scalar possibility \(M=(5/3)I\) is impossible. In that case \(I-(3/5)W^\top W-\mathbf1\mathbf1^\top/5\) is a rank-one projection with all diagonal entries \(1/5\). Its unit spanning vector has entries \(\pm1/\sqrt5\) and is perpendicular to \(\mathbf1\), impossible for odd length. Thus \(M\) has two distinct eigenvalues, a simple value and a double value. Their sum is \(7/2\) by (2) and their sum with multiplicity is 5. They are respectively \(2\) and \(3/2\).
+
+Let \(z_i\) be the coordinate of \(w_i\) on the simple axis. Then \(s_i=3/2+z_i^2/2\) and \(\sum_i z_i^2=2\). Put \(q_i=z_i^2-2/5\). The vector \(q\) is nonzero, because five numbers of common nonzero magnitude cannot sum to zero. Equation (2) implies \(q\in\ker W\), and \(q\perp\mathbf1\). Since \(M\) is invertible, the rank-two projector onto \(\ker W\) has two descriptions
+\[
+ I-W^\top M^{-1}W=\mathbf1\mathbf1^\top/5+q q^\top/\|q\|^2.
+\]
+Equating diagonals gives
+\[
+             (z_i^2-2/5)^2/\|q\|^2=2/15+z_i^2/6.
+\]
+The squared coordinates consequently take exactly two values. The two groups each sum to zero by \(S=0\) and \(Wq=0\). Neither group can be a singleton. They are an antipodal pair and a balanced triple, necessarily equilateral. If the pair is \(\pm v\), then \(v^\top M v\le2\) forces all three remaining points perpendicular to \(v\). This proves uniqueness.
+
+\subsection*{Six points}
+
+At tensor order one, column 2 selects seed \((0,0)\). At order two, column 6 selects \((0,0,0)\). Thus at equality
+\begin{equation*}
+S=0,\qquad M=2I.                       \tag{3}
+\end{equation*}
+For any balanced configuration satisfying (3), (1) gives \(m_1=-3\) and \(m_2=3\). Fix a pair \(i,j\), and put \(g=g_{ij}\). For the remaining four points the first matching sum is \(-1+g\) and the sum of squared edge weights is \(1+g^2\), since \(\sum_{l\ne i}g_{il}^2=1\) and the total squared edge weight is 3. With \(v=w_i+w_j\), their sum of squared off-diagonal row sums is
+\[
+  \sum_{l\ne i,j}(1+w_l^\top v)^2
+       =4-2\|v\|^2+v^\top(2I-w_iw_i^\top-w_jw_j^\top)v
+       =4-2(1+g)^2.
+\]
+Hence their second matching sum is \(g+2g^2\). Matching any fixed \(i\) first gives
+\[
+               m_3=1+2\sum_{j\ne i}g_{ij}^3\ge-1
+\]
+since \(g^3\ge-g^2\) on \([-1,1]\). The octahedron achieves equality and gives \(K=4/21\). For any minimizer equality is required for every \(i\). Thus each off-diagonal entry is 0 or \(-1\), with one \(-1\) per row. The points form three mutually orthogonal antipodal pairs.
+
+\subsection*{Hessian kernel at five and seven points}
+
+Take the bipyramids and write \(m=N-2\), \(a=m/2\), \(n_i=(\cos\theta_i,\sin\theta_i)\), \(\theta_i=2\pi i/m\). Write \(J\) for a quarter turn in the equatorial plane. Denote pole velocities at \(\pm e_3\) by planar vectors \(p_+,p_-\), and equatorial velocities by \(\alpha_iJn_i+b_i e_3\). We analyze a Hessian null vector. Simultaneous rotations lie in the kernel at any minimum. Since \(M=\operatorname{diag}(a,a,2)\) and \(a\ne2\), subtracting a simultaneous rotation can set the axial-planar block of \(\dot M\) to zero. Indeed the change from an infinitesimal skew matrix \(A\) is \(AM-MA\), with that block multiplied by the nonzero eigenvalue difference. The axial diagonal derivative already vanishes by tangency. The planar block \(H\) of \(\dot M\) is traceless, since \(\operatorname{tr}M=N\) throughout.
+
+At five points differentiation of the last equation of (2) now gives \((2a-7/2)H=0\), hence \(H=0\).
+
+At seven, EQUALITY.md gives \(S=0\) and
+\begin{equation*}
+\sum_i s_i w_iw_i^\top=M^2.                       \tag{4}
+\end{equation*}
+Both follow from one-row block equations even to first order, since the trace identity in the proof of (4) holds for every configuration. As at five points, order-one column 6 selects \((1,1,0)\), giving \(\sum_i s_iw_i=0\) using balance. For the planar block of (4), each equatorial \(\dot s_i=n_i^\top H n_i\) by tangency, giving
+\[
+                    a H=\sum_i(n_i^\top H n_i)n_i n_i^\top.
+\]
+For traceless planar \(H\), the sum on the right equals \(5H/4\). Expand \(n_i^\top H n_i=H_{11}\cos(2\theta_i)+H_{12}\sin(2\theta_i)\) and sum over the fifth roots of unity. As \(a=5/2\), again \(H=0\).
+
+Thus in both cases \(\dot M=0\) and \(\dot s_i=0\) for every point. Differentiating \(S=0\) and \(\sum_i s_iw_i=0\), the distinct eigenvalues give
+\[
+ p_++p_-=0,\qquad \sum_i b_i=0,\qquad \sum_i\alpha_i J n_i=0.
+\]
+For the triangle the last condition makes \(\alpha_i\) constant. For the pentagon use also the two equations \(H=0\), equivalent to \(\sum_i \alpha_i e^{2\mathrm i\theta_i}=0\) by differentiating the planar second moment. The degree-one and degree-two Fourier coefficients both vanish, so again \(\alpha_i\) is constant. Remove the common axial rotation.
+
+At seven, the off-diagonal block of \(\dot M=0\) and that of differentiated (4) give
+\[
+ p_+-p_-+\sum_i b_i n_i=0,\qquad
+ 2(p_+-p_-)+a\sum_i b_i n_i=0.
+\]
+Thus both pole velocities vanish and \(b_i\) has only frequency two. These two directions do lie in the kernel, as shown independently in the angular calculation. This proves exact nullity five.
+
+At five, \(p_+-p_-=-\sum_i b_i n_i\), so
+\[
+ \|p_+\|^2+\|p_-\|^2=\tfrac12\left\|\sum_i b_i n_i\right\|^2
+                         =\tfrac34\sum_i b_i^2,
+\]
+using \(\sum b_i=0\) and the equilateral Gram matrix. In (1) all terms containing \(S\) have zero second derivative when \(S=\dot S=0\). Since \(\dot M=0\) and \(m_3\equiv0\), along the proposed null direction we obtain
+\[
+ K''=\operatorname{tr}(M\ddot M)/30
+     =\frac1{30}\left(\sum_i b_i^2-\|p_+\|^2-\|p_-\|^2\right)
+     =\frac1{120}\sum_i b_i^2.
+\]
+The middle equality uses \(M=(3/2)I+e_3e_3^\top/2\) and the unit-sphere acceleration constraint. Hence all these velocities vanish. This proves exact nullity three.
+
+\subsection*{Hessian kernel at six points}
+
+Write the velocities at \(\pm e_i\) as \(p_i\pm d_i\) with \(p_i,d_i\perp e_i\). Differentiating (3) gives \(\sum_i p_i=0\), and the matrix with columns \(d_i\) is skew-symmetric. Remove that simultaneous rotation. Along a curve with the remaining velocities we have \(S=\dot S=\dot M=0\) at the initial point. In (1), \(m_1''=m_2''=0\) since \(\operatorname{tr}(M\ddot M)=2\operatorname{tr}\ddot M=0\).
+
+Use a curve parameter \(h\). Each opposite edge has inner product \(-1+2h^2\|p_i\|^2+O(h^3)\) along a smooth curve. In \(m_3\) the matching of three opposite edges contributes \(2\sum_i\|p_i\|^2\) to the quadratic coefficient. For each pair of axes \(i,j\), the two cross matchings with one opposite edge on the remaining axis contribute
+\[
+                2[(p_i\cdot e_j)^2+(p_j\cdot e_i)^2].
+\]
+Indeed each cross edge between signs \(\epsilon,\delta\) has linear coefficient \(\epsilon e_i\cdot p_j+\delta e_j\cdot p_i\). Its complementary cross edge has the negative coefficient and the remaining opposite edge starts at \(-1\). Matchings with no opposite edges contribute only at order three or higher. Summing gives \(K''=8\sum_i\|p_i\|^2/105\). A null direction therefore has no remaining velocity. This proves exact nullity three.
+
+No assertion for other exponents or all higher sizes follows from these finite results. 
+
+
+\section{Seven-Point Equality Matrix Identities}
+\section*{Equality holds only at the pentagonal bipyramid}
+
+Use the certificate and notation of the proof. For seven points at exponent two, the complete set of minimizers consists of rotations and permutations of the pentagonal bipyramid. The proof below uses four integer matrix identities verified by equality.py.
+
+Write \(M=\sum_i w_iw_i^\top\) and \(s_i=w_i^\top M w_i\). At an equality configuration, every nonnegative block must vanish. In the three blocks of shape \([7]\), the row group is all of \(S_7\) and the column group is trivial. Thus each \(Y_i\) is simply the sum over the distinct relabelings of the seed. It is invariant under all label permutations. The Gram weight \(Q\) is positive definite. Consequently every column \(c\) of the transform \(U\) satisfies
+\[
+                        \sum_i c_iY_i=0.
+\]
+Indeed the block is a positive constant times the sum, over tensor coordinates, of the strictly positive quadratic form of \(Q\) evaluated on the corresponding coordinates of \(U^\top Y\). We use seed codes as in the proof and number the columns starting at zero.
+
+\subsection*{Balance and eigenvalues}
+
+For tensor order one, column 9 has its only nonzero entry 1 at seed \((0,0,0)\). Hence \(\sum_i w_i=0\).
+
+For scalar seeds, multiply \(U\) by each of the two column vectors
+\[
+\begin{split}
+ c&=(3,0,-6,-7,0,3,-3,-2,0,2,3,-7)^\top,\\
+ d&=(1,0,-2,-1,0,1,3,-2,-4,2,1,-1)^\top.
+\end{split}
+\]
+The product \(Uc\) has entries \(-19,4\) on seeds \((0,0,0),(0,1,1)\) and zero elsewhere. The product \(Ud\) has entries \(-5,8\) on seeds \((0,0,0),(1,2,7)\) and zero elsewhere. Edge codes 1, 2 and 7 form a triangle. Since seeds use distinct relabelings, it follows that
+\[
+             \sum_{i<j}g_{ij}^2=19/4,
+      \qquad \sum_{i<j<k}g_{ij}g_{jk}g_{ki}=5/8.
+\]
+Thus \(\operatorname{tr}M=7\), \(\operatorname{tr}M^2=7+2(19/4)=33/2\) and
+\(\operatorname{tr}M^3=7+6(19/4)+6(5/8)=157/4\).
+These determine the three eigenvalues with multiplicities by Newton's identities. They are \(2,5/2,5/2\).
+
+\subsection*{Each point is an eigenvector}
+
+For tensor order two, column 21 contains precisely the entries
+\[
+            -(0,0,0,0)+(0,1,0,2)+(1,1,0,0),
+\]
+where the notation means the corresponding signed combination of seeds. Before taking traceless parts and multiplying by \(\sqrt6\), the three orbit sums in this order are
+\[
+ M,\qquad
+ \sum_{i,j,k\ \mathrm{distinct}}g_{ij}\operatorname{sym}(w_iw_k^\top)
+                  =2M-M^2,\qquad
+ \sum_{i\ne j}g_{ij}^2 w_iw_i^\top
+                  =\sum_i s_iw_iw_i^\top-M.
+\]
+Here \(\operatorname{sym}(A)=(A+A^\top)/2\). In the middle seed the scalar edge and marked pair share exactly one vertex. This determines the roles of all three labels, so the displayed sum is over ordered triples with no multiplicity factor. The identity follows from \(\sum_{k\ne i,j}w_k=-w_i-w_j\), \(\sum_{j\ne i}g_{ij}=-1\), and \(\sum_{i,j}g_{ij}w_iw_j^\top=M^2\).
+
+The resulting matrix \(\sum_i s_i w_iw_i^\top-M^2\) has traceless part zero. Its trace is also zero, by \(\sum_i s_i=\operatorname{tr}M^2\). Taking its inner product with \(M\) gives
+\[
+             \sum_i\|Mw_i-s_iw_i\|^2
+                  =\operatorname{tr}M^3-\sum_i s_i^2=0.
+\]
+Every point therefore lies on the simple eigenaxis or in its orthogonal plane.
+
+\subsection*{Recovering the configuration}
+
+The eigenvalue 2 counts exactly two points on the axis, and balance forces them to be opposite. Represent the other five points in the perpendicular plane as unit complex numbers \(z_j\). Balance gives \(\sum z_j=0\). The planar second moment matrix \((5/2)I\) gives \(\sum z_j^2=0\). Thus their first two elementary symmetric functions vanish. Since all \(|z_j|=1\), the identity \(e_{5-r}=e_5\overline{e_r}\) gives \(e_3=e_4=0\) as well. Their monic polynomial is \(Z^5-e_5\) with \(|e_5|=1\). Its roots form a regular pentagon with no repetitions. This proves the equality claim, including configurations that initially allow coincident points.
+
+
+\section{Uniqueness of the Eight-Point Square Antiprism}
+\section*{Equality at eight points}
+
+The global minimizers at eight points and exponent two are exactly the proposed square antiprisms, up to rotation and permutation. The independent certificate check proves the lower bound. We use the certificate only at a minimizing configuration, where the first-order stationarity equations hold.
+
+Let \(t=t_*\in(0,1)\) solve \(35t^3-93t^2+121t-31=0\). The cubic is strictly increasing since its derivative is a quadratic with positive leading coefficient and negative discriminant. Its signs at zero and \(1/3\) are opposite. Put \(a=4(1-t), c=8t\), so \(a>c>0\). The candidate has second moment \(\operatorname{diag}(a,a,c)\).
+
+Use the notation of SMALL.md. Label codes below follow the certificate indexing from zero. Let \(Y_v\) denote the signed orbit sum of seed \(v\) before applying the positive quadratic form. For a one-row shape the column sign sum is trivial. The required four equations are
+
+\begin{itemize}
+\item Order one, shape \([8]\), \(Y_{0000}=0\).
+\item Order zero, shape \([8]\), \(Y_{0,0,1,14}=m_2^*Y_{0,0,0,0}\) with \(m_2^*=2+(2a^2+c^2)/4\).
+\item Order two, shape \([8]\), \(Y_{0,0,2,0,1}+(a+c-2)Y_{0,0,0,0,0}=0\).
+\item Order zero, shape \([7,1]\), \(Y_{0,0,7,13}=0\) for every labeling.
+\end{itemize}
+
+To verify these equations, let \(X=35t\) so \(X^3=93X^2-4235X+37975\). Each signed tensor combination from a column of \(U\) vanishes at equality. Indeed each block is a positive multiple of a finite average of positive definite quadratic forms in those tensors. The average can vanish only if all tensors vanish for every labeling. This works also for the two-row block.
+
+The exact check multiplies each column of \(U\) successively by \(1,X,X^2\), and records triples of integer coefficients in this same basis after multiplication by 35. Every input entry \((p,q,r)\) becomes \((35p,35q-93r,r)\) before the powers of \(X\) are applied. The required right-hand vectors are the four coefficient lists above. For equation two multiply the list by 1225 since \(1225m_2^*=12250-560X+24X^2\). For equation three multiply by 35 since \(35(a+c-2)=70+4X\). Exact integer row operations give rational ranks \(27,18,33,24\), unchanged upon adjoining the respective lists. Running \texttt{python3 -I -B -W error scripts/equality8.py} confirms all four rational ranks (\texttt{27, 18, 33, 24}). Thus each list gives a genuine vanishing tensor combination.
+
+The first equation gives \(S=0\). Codes 1 and 14 denote disjoint edges 01 and 23. Thus the second equation fixes \(m_2\) to its candidate value. By (1) in SMALL.md,
+\[
+ \operatorname{tr} M^2=2a^2+c^2.
+\]
+In the third equation the edge 02 and the marked pair 01 share one vertex. Before taking traceless parts and a common constant factor, the two sums are \(2M-M^2\) and \(M\) by the ordered-triple argument in EQUALITY.md. Consequently \(M^2-(a+c)M\) is scalar. Since \(2a+c=8\), its trace is \(-3ac\). Every eigenvalue equals \(a\) or \(c\), and \(a\ne c\) determines the multiplicities two and one.
+
+For the last equation the second row contains label 7. The two edges 07 and 17 of codes 7 and 13 are centered at that label. The distinct row sum is
+\[
+ H_7=\sum_{j<k,\ j,k\ne7}g_{7j}g_{7k}=1-s_7/2,
+\]
+since the off-diagonal row sum equals \(-1\). The sign sum subtracts \(H_0\). Relabeling gives that all \(s_i\) are equal.
+
+Take the simple eigenaxis as the third coordinate, and write \(z_i=(w_i)_3\). We have \(s_i=a+(c-a)z_i^2\), so \(z_i^2=c/8=t\). By balance exactly four points are at each of the two heights. The planar part of \(S=0\) and the off-diagonal axial block of \(M\) force the two groups to have planar sum zero separately. The following lemma completes the classification.
+
+\subsection*{Two centered rings of four points}
+
+Fix any \(0<t<1\). Of all configurations with four points on each of the latitudes \(\pm\sqrt t\), each group having planar sum zero, the minimum is attained exactly by squares with relative twist \(\pi/4\) modulo \(\pi/2\).
+
+Represent the normalized planar components of each group as four complex numbers of modulus one. Their first elementary symmetric function vanishes, hence so does the third by reciprocal conjugation. Their polynomial is even. They form two antipodal pairs, allowing repetitions.
+
+For the upper ring choose pair axes at angles \(\pm\theta\), and for the lower ring at \(\delta\pm\eta\). Write \(u=\cos(2\theta), v=\cos(2\eta), d=\cos(2\delta)\). For an integration point of height \(z\in(-1,1)\) and azimuth \(\phi\), put
+\[
+ q=(1-t)(1-z^2),\quad C=(1-\sqrt t z)^2-q/2,\quad D=(1+\sqrt t z)^2-q/2 .
+\]
+Both \(C,D\ge q/2\) since \((1\mp\sqrt t z)^2-q=(z\mp\sqrt t)^2\). Multiplying the two antipodal-pair factors yields the upper-ring product
+\[
+ C^2-q^2/8+q^2u^2/4-qCu\cos(2\phi)+q^2\cos(4\phi)/8 .
+\]
+For the lower ring replace \(C,u,\phi\) by \(D,v,\phi-\delta\).
+
+Average their product over \(\phi\) and the two signs of \(z\). Subtract the corresponding value at \(u=v=d=0\). Orthogonality gives
+\[
+  A(u^2+v^2)+Buvd+q^4u^2v^2/16+q^4d^2/64,
+\quad A=\frac{q^2}{8}(C^2+D^2-q^2/4),\quad B=q^2CD/2.
+\]
+We have \(A>0\) and \(B=2A+q^4/16-q^2(C-D)^2/4\). The difference is therefore bounded below by
+\[
+ A(|u|-|v|)^2+2A|uv|(1-|d|)
+ +\frac{q^4}{64}(2|uv|-|d|)^2
+ +\frac{q^2}{4}(C-D)^2|uvd| .
+\]
+For \(z\ne0\) these terms vanish simultaneously only at \(u=v=d=0\). This proves the lemma by integration, with coincident points included.
+
+For these squares, averaging over azimuth gives \((C^2-q^2/8)(D^2-q^2/8)-q^4/128\). Replacing every \(z^{2j}\) by \(1/(2j+1)\) gives
+\[
+ K=\frac{256}{9}\left(\frac{(1-t)^4}{128}+\frac{t(1+t)^2}{280}\right).
+\]
+The derivative of the expression in parentheses equals \((35t^3-93t^2+121t-31)/1120\). Thus the unique optimal height parameter in this class is \(t_*\).
+
+
+\section{Strict Positivity of the Eight-Point Transverse Hessian}
+\section*{The square antiprism is a strict local minimum modulo rotation}
+
+At exponent two the Hessian at the proposed eight-point configuration has precisely the three zero directions generated by simultaneous rotation. This result is independent of the global proof. It needs only the integer interval calculation hessian8.py, which uses the Python standard library. Run \texttt{python3 -I -B hessian8.py}. See [hessian8.txt](run via \texttt{python3 -I -B -W error scripts/hessian8.py}) for the output.
+
+Use \(K=2^8e^{-8}B_2\) and let \(t=t_*\) as in EIGHT.md. Put \(r=\sqrt{1-t}\), \(s_i=(-1)^i\), \(n_i=(\cos(i\pi/4),\sin(i\pi/4),0)\) for \(i=0,\ldots,7\). Let \(J\) be a positive quarter turn in the horizontal plane. Write
+\[
+ w_i=r n_i+s_i\sqrt t\,e_3,\qquad
+ U_i=rJn_i,\qquad
+ V_i=rt n_i-s_i r^2\sqrt t\,e_3 .
+\]
+The last two form an orthogonal tangent basis with squared norms \(r^2\) and \(r^2t\).
+
+The configuration is critical. Reflection in the plane of \(n_0,e_3\) with the induced relabeling reverses \(U_0\) and fixes \(w_0\). Thus the derivative in the \(U_0\) direction vanishes. A rotation through \(\pi/4\) followed by reflection across the equatorial plane transports both tangent vectors at each point to those at the next point. All \(U_i\) derivatives vanish and all \(V_i\) derivatives agree. Varying \(t\) moves each point at velocity \(-V_i/(2r^2t)\). The energy formula for the antiprisms in EIGHT.md has derivative zero at \(t_*\). The common \(V_i\) derivative therefore vanishes.
+
+Rotation invariance implies that the Hessian annihilates all simultaneous rotations at a critical point. The tangent space is the direct sum of those rotations and the subspace obtained by setting the three coordinates on \(U_0,V_0,U_1\) to zero. Indeed a rotation velocity vanishing at point zero has axis parallel to \(w_0\), and
+\[
+                     (w_0\times w_1)\cdot U_1=r^2\sqrt t\,(1+1/\sqrt2)\ne0.
+\]
+It suffices to prove positivity on the remaining 13 coordinates.
+
+For a matching on a label subset \(R\), write its product of Gram entries as \(g_F\). Put
+\[
+ A(R,k)=\sum_{F\text{ matching in }R}\frac{945\,g_F}{(2k+2|F|+1)!!}.
+\]
+Only pairs with \(|R|+2k\le8\) occur. The empty matching is included. The recurrence \texttt{weighted} either omits the first label of \(R\) or pairs it with one later label. The coefficient of a product of \(k\) disjoint edges in \(945K\) is \(945/(2k+1)!!\). Therefore the first derivative with respect to the Gram variable at edge \(e=ij\) is \(A(e^c,1)\). The mixed second derivative for disjoint edges \(e,f\) is \(A((e\cup f)^c,2)\), and all others vanish.
+
+For tangent velocities \(X_i\), take product geodesics. For edge \(e=ij\) we have
+\[
+ d_e=X_i\cdot w_j+w_i\cdot X_j,\qquad
+ b_e=2X_i\cdot X_j-g_{ij}(\|X_i\|^2+\|X_j\|^2).
+\]
+These are respectively the first and second derivatives of \(g_{ij}\). The quadratic form of the Hessian of \(945K\) is
+\[
+           \sum_e A(e^c,1)b_e+
+           2\sum_{\{e,f\}\text{ disjoint}} A((e\cup f)^c,2)d_ed_f .
+\]
+All numerical inputs reduce to \(t\) and \(1/\sqrt2\). In detail, for \(c=\cos((j-i)\pi/4)\), \(s=\sin((j-i)\pi/4)\), \(z=s_i s_j\), the Gram entry is \(r^2c+tz\). In coordinates \(U_i,V_i,U_j,V_j\), the four coefficients of \(d_e\) are
+\[
+      r^2(s,t(c-z),-s,t(c-z)).
+\]
+The mixed dot products from the two bases form the matrix
+\[
+       r^2\begin{pmatrix} c&ts\\-ts&t(tc+r^2z)\end{pmatrix}.
+\]
+These formulas determine every entry in the code.
+
+The program encloses \(t\) by integer bisection with opposite strict signs of the cubic. An integer square root gives the other enclosure. Both intervals have width \(1/D\), \(D=2^{128}\). Arithmetic uses unbounded integers with endpoints divided by \(D\), rounding outward after each multiplication. The calculated 13-by-13 matrix interval has endpoints \(L/D,R/D\). The maximum row sum of \(R-L\) is \(E=55916\). Since the error is symmetric, its spectral norm is at most the maximum absolute row sum. Thus \(L-EI\) is a lower bound for \(D\) times the exact restricted Hessian. Integer Bareiss elimination with a divisibility test at every step shows all 13 leading principal minors of this lower bound are positive. This proves the assertion and gives a strict local minimum on a transverse slice.
+
+
+\section{Independent Audit for $N = 5, 6, 7$}
+\section*{Independent audit of the Green integral certificates}
+
+I checked PC-12337 and the claims at five, six and seven points in PC-12335 against the official PC-12335 problem statement. I checked the four-through-seven draft of PC-12335. At seven points I also read the full proof. I found no obstruction. The seven-point proof supplies the missing global minimality in PC-12337 issue 7354. The ordered configuration space permits repetitions. The proof takes no quotient before checking the Hessian. Its statement about PC-12335 concerns the seven-point case only.
+
+For eight points see the separate review, classification and Hessian proof.
+
+The equalities below also give new uniqueness and exact kernel results, detailed in EQUALITY.md and SMALL.md.
+
+\subsection*{Reproducing the independent check}
+
+The independent C++ GMP verification (mirroring the exact integer checks in \texttt{scripts/verify.py} and \texttt{scripts/equality.py}) was executed alongside the pure-Python scripts:
+
+\begin{verbatim}
+python3 -I -B -W error scripts/verify.py 5
+python3 -I -B -W error scripts/verify.py 6
+python3 -I -B -W error scripts/verify.py 7
+python3 -I -B -W error scripts/equality.py
+\end{verbatim}
+
+An independent C++17+GMP implementation directly expanded both signed column sums and checked Bareiss leading principal minors without rounding. The C++ program uses mathematical assertions throughout. The build disallows \texttt{NDEBUG}. The shell script makes temporary executable files and deletes those on exit. All 114, 68, and 465 leading principal minors were strictly positive with zero residual across all 64, 34, and 268 permutation orbits respectively.
+
+\begin{center}\small\begin{tabular}{|l|l|l|l|l|l|l|l|}\hline
+N & Target & Integer Gram matrices & Positive leading minors & Signed determinant records & Labeled products & Permutation orbits & Nonzero residuals \\ \hline
+5 & \(15K-4\) & 16 & 114 & 6 & 3,003 & 64 & 0 \\ \hline
+6 & \(21K-4\) & 16 & 68 & 2 & 3,876 & 34 & 0 \\ \hline
+7 & \(7K-1\) & 33 & 465 & 49 & 296,010 & 268 & 0 \\ \hline
+\end{tabular}\end{center}
+
+Here \(K=2^N e^{-N}B_2\) follows from the chord-distance identity, including coincident factors by continuous extension. For every \(N\), the positive constant relating \(K\) and \(B_2\) preserves minimizers and Hessian kernels. In particular the seven-point minimum \(K=1/7\) gives \(B_2=e^7/896\).
+
+\subsection*{Verification strategy}
+
+I expanded both signed sums in (3) of the seven-point proof directly. Multiplying on each side by the integer seed transform is equivalent to using \(UQU^\top\). Strict positivity of every raw \(Q\) is checked by Bareiss elimination on the complete integer matrix with GMP. Every division is exact and its divisibility is checked before division. The positive pivots are the leading principal minors. This avoids rounding the entries or assuming a floating-point margin. The original proof's smaller auxiliary matrices are also a valid sufficient test, since the entrywise remainder has operator norm at most the order.
+
+For a scalar seed the pairing is multiplication. For one marked vector it adds a Gram factor. For two marks, write \(A_{ij}=(w_iw_j^\top+w_jw_i^\top)/2\). The Frobenius pairing of \(\sqrt6 A_{ij}^\circ\) and \(\sqrt6 A_{lh}^\circ\) is
+\[
+             3g_{il}g_{jh}+3g_{ih}g_{jl}-2g_{ij}g_{lh}.
+\]
+Each row orbit is deduplicated before taking the alternating sum over the column permutations. Their signs are obtained from cycle counts. Every term is contracted against every term on the other side of the Gram product. Both off-diagonal entries of a symmetric Gram pair have the same contribution. The multiplier for the block is \(|R|/(s|C|)\), exactly as in (3) and (4). No irreducible-representation property of the row or column subgroups is needed. The one-sided contraction in (6) of the draft also agrees algebraically by permutation invariance and \(\operatorname{sgn}(\pi^{-1}\tau)=\operatorname{sgn}(\pi)\operatorname{sgn}(\tau)\).
+
+A formal product uses three bits per unordered edge, counting multiplicity. Total degree is at most six, hence addition of the keys is exact, including repeated edge factors. Diagonal factors have key zero. The 21 possible edges at seven vertices use at most 63 bits. All distinct formal products are generated recursively. Each orbit is computed as a connected component under the adjacent transpositions. The coefficient collected under an orbit is its coefficient in the basis of permutation averages. This works because each individual monomial in that orbit has the same average. At seven points the counts per degree are \(1,1,3,8,22,60,173\).
+
+The four-by-four determinants are independently expanded by Laplace recursion on the first remaining row. They vanish for every Gram matrix here by rank at most three. The target is built by recursing over every partial matching of the labeled points, including the empty matching. Each newly chosen edge of a size-\(k\) matching adds a denominator factor \(2k+1\) at the step of reaching size \(k\). This is spherical polarization of \(\int (v\cdot x)^{2k}\,d\sigma=\|v\|^{2k}/(2k+1)\). There are 26, 76 and 232 partial matchings for five, six and seven labels. The common integer multiplier \((7!)^2\) clears both the matching and the block denominators, with exact checks. All target and certificate coefficients are compared as integers.
+
+The large coefficients use GMP. For the machine-sized local counts, each list of alternating terms has absolute coefficient sum at most \(10^6\), an asserted bound. After multiplying two lists and summing the three tensor terms, each accumulated count is bounded by \(8\cdot10^{12}\). Even before cancellations the number of generated terms for one seed is at most \((7!)^2\). The permutation counts, scale factors and edge indices are bounded by the explicit data read from the digest-checked files. Signed counts fit the 64-bit long integers on the verification host.
+
+\subsection*{Independent angular calculation at seven points}
+
+Let \(x=(\sqrt{s}\cos\phi,\sqrt{s}\sin\phi,z)\), \(s=1-z^2\), with \(z\) uniform on \([-1,1]\) and \(\phi\) independent uniform on the circle. Write \(n_i\) for the regular pentagon and \(y_i=x\cdot n_i\). Use an overbar for the angular mean. The poles contribute \(s\). For \(r=\sqrt s\), the identity
+\[
+ \prod_{i=0}^4(1-y_i)=\frac{r^5}{16}\,[T_5(1/r)-\cos(5\phi)]
+\]
+follows by factoring the degree-five Chebyshev polynomial, and extends to \(r=0\). Thus the angular mean is \(f(s)=1-5s/4+5s^2/16\). Integrating \(s f(s)\) gives \(1/7\), since the first three moments of \(s\) are \(2/3,8/15,16/35\).
+
+Fix the poles and let the equatorial curves be \(\sqrt{1-h^2b_i^2}\,n_i+h b_i e_3\), with \(\sum b_i=0\) and \(\sum b_i n_i=0\). The single-factor second derivative term, before the polar factor, uses
+\[
+ \overline{y_i\prod_{j\ne i}(1-y_j)}
+              =-2s f'(s)/5=s/2-s^2/4.
+\]
+The pair term uses
+\[
+ \overline{\prod_{k\ne i,j}(1-y_k)}
+        =1-s/4+(s/2)n_i\cdot n_j,
+\]
+because odd angular moments vanish and the remaining three pair cosines sum to \(n_i\cdot n_j-1/2\). Put \(b^2=\sum_i b_i^2\). Both \(2\sum_{i<j}b_i b_j\) and \(2\sum_{i<j}b_i b_j n_i\cdot n_j\) equal \(-b^2\). Consequently the full angular mean of the second derivative is
+\[
+      b^2s\,[s/2-s^2/4-z^2(1+s/4)]
+               =b^2s(5s/4-1).
+\]
+Its integral vanishes. At a smooth global minimum the Hessian is positive semidefinite, so these velocities are genuine kernel vectors. The two lists \(\cos(2\theta_i)\) and \(\sin(2\theta_i)\) span the allowed \(b\)'s and are orthogonal to the frequency-one vertical components of simultaneous rotations. This argument is independent of the matching calculation in \S 3 of the draft.
+
+I have not verified a formal proof in a theorem prover. All checks used the local files. The arguments give no nearby-exponent claim and no all-size balance conclusion.
+
+
+\section{Independent Audit for $N = 8$}
+\section*{Independent check of the eight-point lower bound}
+
+Checked against the official PC-12335 problem statement. The eight-point certificate has SHA-256 \texttt{f58595c24de26ff1f5866924f3ae2d0cbacfeabb8d7ce56b7a772b6527b661c6}. I obtained a zero coefficient difference on all 501 permutation orbits. All 27 matrices passed a strict positivity check with 350 positive leading minors of explicit lower bounds. The calculation used exact integers. It gives a computer-assisted proof without a theorem prover.
+
+I compared the proof of (8) in the main draft and the Python verification code against this argument. I found no mathematical discrepancy.
+
+Together with the earlier checks, this proves every case in PC-12335. The classification of equality also confirms balance (zero center of mass) for all minimizers through eight points. The Hessian proof is separate, since the certificate uses stationarity equations that need not hold along an arbitrary curve through a minimum.
+
+\subsection*{Running the checks}
+
+From the repository root, run the exact pure-Python verifiers:
+
+\begin{verbatim}
+python3 -I -B -W error scripts/verify8.py
+python3 -I -B -W error scripts/equality8.py
+python3 -I -B -W error scripts/hessian8.py
+\end{verbatim}
+
+In addition to the pure-Python verifier \texttt{scripts/verify8.py}, an independent C++17+GMP reimplementation checked all 27 positive matrices (350 positive pivots), 225 determinant terms, 47 stationary terms, and all 501 permutation orbits with zero residual. Compare the printed digest with the one above. The recorded output includes the full block orders. The orbit calculation alone can be run with \texttt{bash run8.sh} without specifying a file. A test input with all 27 Gram weights replaced by identity matrices and all auxiliary terms removed failed the coefficient check, as intended.
+
+\subsection*{Polynomial identity}
+
+Write \(G=(g_{ij})=(w_i\cdot w_j)\), \(g_{ii}=1\). Put \(K=2^8 e^{-8}B_2\). Polarizing the spherical moments gives
+\[
+ K=\sum_{F\ \text{matching}}\prod_{ij\in F}g_{ij}/(2|F|+1)!!.
+\]
+The program recurses on all 764 matchings, including the empty one. This formula holds also when labels give coincident points, by continuous extension. Put \(t=t_*\) and \(f(t)=(1-t)^4/128+t(1+t)^2/280\).
+
+Write \(\mathcal S\) for averaging over the eight labels. Use the seeds and the matrices \(A\) in (3) of the seven-point proof, replacing 7 by 8 and the maximum Gram degree by 8. The scalar seed length for tensor order \(k\in\{0,1,2\}\) is \(\lfloor(8-k)/2\rfloor\). Code zero denotes a unit factor, and positive codes enumerate off-diagonal pairs in lexicographic order starting at one. Each seed ends with its \(k\) tensor marks. With \(D\) the positive denominator in the file, the identity checked has the form
+\[
+ D(9K-256f(t)) =
+ \sum_{\rm blocks} \frac{1}{s}\operatorname{tr}(U Q U^\top A)
+ +\sum_{225\ \rm records}\gamma\mathcal S(g_E\det G_{I,J})
+ +\sum_{47\ \rm records}\delta\mathcal S(g_E T_{ab}),
+\]
+where \(g_E\) is the product of the extra edge factors of a record. Each determinant uses \(I=\{0,1,2,3\}\) and \(J=\{4-h,5-h,6-h,7-h\}\) for its recorded overlap \(h\). Every minor vanishes by rank at most three. The last terms use
+\[
+ T_{ab}= 945\left[(w_a\cdot\nabla_{w_0} K)g_{0b}
+                        -(w_b\cdot\nabla_{w_0} K)g_{0a}\right].
+\]
+The gradient is taken from the multilinear extension before imposing the unit constraints. At a constrained global minimum each point gradient is parallel to its point. Thus \(T_{ab}\) vanishes in every labeling. This argument includes repetitions and \(a=0\). The checker chooses the partner \(i\ne0\) for label zero and enumerates all 76 matchings \(F\) of the other six labels. Their contributions before the extra factors are
+\[
+ \frac{945}{(2|F|+3)!!}\,g_F\,(g_{ai}g_{0b}-g_{bi}g_{0a}).
+\]
+No stationarity equation is imposed on an arbitrary test configuration.
+
+By compactness a minimizer exists. At that minimizer every block contributes nonnegatively because \(A\) is a positive multiple of an averaged Gram matrix, \(s>0\), and \(Q\) is positive definite. Hence \(9K\ge256f(t)\) there and everywhere. The square antiprism attains equality by the azimuthal calculation in EIGHT.md. Thus \(\min B_2=e^8f(t)/9\).
+
+\subsection*{Independent expansion}
+
+The code uses \(X=35t\) and the monic relation \(X^3=93X^2-4235X+37975\). A file triple \((a,b,c)\) represents \(a+bX+c(X^2-93X)/35\). The checker works with its multiple by 35 in the power basis. The three factors \(U,Q,U^\top\) therefore give a scale \(35^3\). The other terms receive the same scale. The offset is constructed independently from
+\[
+                   35^4\,256 f(t)=2(35-X)^4+32X(35+X)^2.
+\]
+Another factor \((8!)^2\) clears all remaining denominators, with the block divisions checked exactly.
+
+For row and column permutation groups \(R,C\), let \(L_v\) be the sum over distinct row images of a seed. Write \(Y_v=\sum_{c\in C}\operatorname{sgn}(c)cL_v\). By permutation invariance,
+\[
+ \frac{|R|}{|C|}\mathcal S\langle Y_u,Y_v\rangle
+               =|R|\mathcal S\langle L_u,Y_v\rangle .
+\]
+The checker enumerates the distinct row images on the left of the pairing and signed column images on the right. Both lists are expanded explicitly. The scalar pairing multiplies the Gram factors. The order-one pairing adds a marked edge. The order-two pairing uses \(3g_{il}g_{jh}+3g_{ih}g_{jl}-2g_{ij}g_{lh}\), as in the earlier review. Off-diagonal block entries count twice.
+
+All products have degree at most eight. If \(d_i\) is the incidence count at label \(i\), they satisfy \(\sum_i(d_i-2)_+\le2\). For each seed the checker verifies excess at most one over incidence one, including tensor marks. Pairing two seeds gives the claimed bound. Minor records are checked with their row and column incidences added. A stationary record has excess at most two over incidence one after adding labels \(a,b\). Each matching-gradient term then adds at most one further incidence to every label. Removing diagonal factors only decreases incidence.
+
+In particular every edge multiplicity is at most three. A fourth copy would already give excess four. Hence the two bits allocated per edge suffice, and multiplication corresponds to addition without bit carries. The program generates all admissible products and takes connected components under adjacent label transpositions. It finds 4,839,566 labeled products, with orbit counts by degree \(1,1,3,8,21,47,102,161,157\). Adding coefficients within each orbit gives precisely the coefficients in the basis of permutation averages. Every coefficient difference vanishes in all three power-basis coordinates.
+
+The key table checks exact key equality after hashing. Counts fit signed 64-bit integers. A row list has at most 40,320 terms and the sum of absolute multiplicities on the other side is at most one million, both checked. The sum of absolute tensor coefficients is at most eight. Large field coefficients and matrix entries use GMP integers.
+
+\subsection*{Strict positivity}
+
+The cubic in \(t\) is strictly increasing. For \(P=2^{192}\), the checker finds \(m\) with \(11<m/P<X<(m+1)/P<12\) by evaluating the monic cubic with exact opposite signs. For each scaled matrix entry \(a+bX+cX^2\) form
+\[
+ L=P^2 a+Pmb+m^2c.
+\]
+The error relative to \(P^2(a+bX+cX^2)\) is at most \(P(|b|+24|c|)\). Let \(H\) be the maximum of these bounds in the matrix. Choose a nonnegative shift \(j\) so that the largest \(|L|/2^j\) has at most 168 integer bits. Taking the integer floor of every \(L/2^j\) incurs total entrywise error at most \(\lfloor H/2^j\rfloor+2\), including the root enclosure. Subtract the matrix order times this error bound from the diagonal. The resulting integer matrix is a lower bound in quadratic-form order by the absolute row sum estimate. Its leading principal minors are positive by Bareiss elimination with exact divisibility checks. This proves strict positivity at the specified real root, with no reliance on a floating-point eigensolver.
+
+
+\section*{References}
+\begin{enumerate}
+\item H. Hedenmalm and S.-Y. Xie, \emph{Exponential Green energies, quantization, and minimizers on compact Riemann surfaces}, arXiv:2610.15004 (2026).
+\item U. Etayo, \emph{A sharp Bombieri inequality, logarithmic energy and well conditioned polynomials}, Trans. Amer. Math. Soc. (2021), doi:10.1090/tran/8384.
+\item J. Han, \emph{Partial result: the regular tetrahedron is the unique global minimizer at $N = 4$ ($B_2 = e^4/45$)}, OpenPhysics Commons Issue \#7351.
+\item B. Chen, \emph{A degenerate global minimizer of the spherical Green energy (PC-12337)}, OpenPhysics Commons Issue \#10011.
+\end{enumerate}
+
+\end{document}
